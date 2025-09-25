@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transaksi - DompetQu</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <i class="fas fa-wallet"></i>
+                <span>DompetQu</span>
+            </div>
+            <div class="nav-menu">
+                <a href="index.html" class="nav-link">
+                    <i class="fas fa-chart-line"></i>
+                    Dashboard
+                </a>
+                <a href="transactions.html" class="nav-link active">
+                    <i class="fas fa-exchange-alt"></i>
+                    Transaksi
+                </a>
+                <a href="budget.html" class="nav-link">
+                    <i class="fas fa-piggy-bank"></i>
+                    Budget
+                </a>
+                <a href="reports.html" class="nav-link">
+                    <i class="fas fa-chart-bar"></i>
+                    Laporan
+                </a>
+            </div>
+            <div class="nav-actions">
+                <button class="btn btn-primary" id="addTransactionBtn">
+                    <i class="fas fa-plus"></i>
+                    Tambah Transaksi
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Transactions Page -->
+        <div class="page active">
+            <div class="page-header">
+                <h1>Manajemen Transaksi</h1>
+                <p>Kelola semua pemasukan dan pengeluaran Anda</p>
+            </div>
+
+            <div class="filters-section">
+                <div class="filter-group">
+                    <select id="transactionFilter">
+                        <option value="all">Semua Transaksi</option>
+                        <option value="income">Pemasukan</option>
+                        <option value="expense">Pengeluaran</option>
+                    </select>
+                    <input type="date" id="dateFilter" />
+                    <select id="categoryFilter">
+                        <option value="">Semua Kategori</option>
+                    </select>
+                </div>
+                <button class="btn btn-primary" onclick="showAddTransactionModal()">
+                    <i class="fas fa-plus"></i>
+                    Tambah Transaksi
+                </button>
+            </div>
+
+            <div class="transactions-list" id="transactionsList">
+                <!-- Transactions will be populated here -->
+            </div>
+        </div>
+    </main>
+
+    <!-- Modals -->
+    <div id="transactionModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Tambah Transaksi</h2>
+                <button class="close-btn" onclick="closeModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="transactionForm">
+                <div class="form-group">
+                    <label for="transactionType">Tipe Transaksi</label>
+                    <select id="transactionType" required>
+                        <option value="income">Pemasukan</option>
+                        <option value="expense">Pengeluaran</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="transactionAmount">Jumlah</label>
+                    <input type="number" id="transactionAmount" placeholder="0" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="transactionCategory">Kategori</label>
+                    <select id="transactionCategory" required>
+                        <!-- Categories will be populated here -->
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="transactionDate">Tanggal</label>
+                    <input type="date" id="transactionDate" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="transactionNote">Catatan</label>
+                    <textarea id="transactionNote" placeholder="Tambahkan catatan..."></textarea>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn btn-outline" onclick="closeModal()">Batal</button>
+                    <button type="submit" class="btn btn-primary">Simpan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/database.js"></script>
+    <script src="js/app_new.js"></script>
+    <script src="js/transactions.js"></script>
+</body>
+</html>

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Budget - DompetQu</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <i class="fas fa-wallet"></i>
+                <span>DompetQu</span>
+            </div>
+            <div class="nav-menu">
+                <a href="index.html" class="nav-link">
+                    <i class="fas fa-chart-line"></i>
+                    Dashboard
+                </a>
+                <a href="transactions.html" class="nav-link">
+                    <i class="fas fa-exchange-alt"></i>
+                    Transaksi
+                </a>
+                <a href="budget.html" class="nav-link active">
+                    <i class="fas fa-piggy-bank"></i>
+                    Budget
+                </a>
+                <a href="reports.html" class="nav-link">
+                    <i class="fas fa-chart-bar"></i>
+                    Laporan
+                </a>
+            </div>
+            <div class="nav-actions">
+                <button class="btn btn-primary" id="addBudgetBtn">
+                    <i class="fas fa-plus"></i>
+                    Tambah Budget
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hidden element for budget page detection -->
+    <div id="budgetPage" style="display: none;"></div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Budget Page -->
+        <div class="page active">
+            <div class="page-header">
+                <h1>Perencanaan Budget</h1>
+                <p>Atur dan pantau budget bulanan Anda</p>
+            </div>
+
+            <div class="budget-grid">
+                <div class="budget-overview">
+                    <h2>Budget Bulan Ini</h2>
+                    <div class="budget-progress">
+                        <div class="progress-circle" id="budgetProgress">
+                            <span class="progress-text">0%</span>
+                        </div>
+                        <div class="progress-info">
+                            <p>Total Budget: <span id="totalBudget">Rp 0</span></p>
+                            <p>Digunakan: <span id="usedBudget">Rp 0</span></p>
+                            <p>Tersisa: <span id="remainingBudget2">Rp 0</span></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="budget-categories">
+                    <div class="section-header">
+                        <h2>Kategori Budget</h2>
+                        <button class="btn btn-outline" onclick="showAddBudgetModal()">
+                            <i class="fas fa-plus"></i>
+                            Tambah Budget
+                        </button>
+                    </div>
+                    <div class="filters-section">
+                        <div class="filter-group">
+                            <input type="text" id="budgetSearch" placeholder="Cari kategori...">
+                            <select id="budgetPeriodFilter">
+                                <option value="all">Semua Periode</option>
+                                <option value="monthly">Bulanan</option>
+                                <option value="weekly">Mingguan</option>
+                                <option value="yearly">Tahunan</option>
+                            </select>
+                            <select id="budgetSort">
+                                <option value="category">Kategori</option>
+                                <option value="amount">Jumlah Budget</option>
+                                <option value="spent">Terpakai</option>
+                                <option value="remaining">Sisa</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div id="budgetCategoriesList">
+                        <!-- Budget categories will be populated here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Budget Modal -->
+    <div id="budgetModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="budgetModalTitle">Tambah Budget</h2>
+                <button class="close-btn" onclick="budgetManager.closeModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="budgetForm">
+                <input type="hidden" id="editBudgetId">
+                <div class="form-group">
+                    <label for="budgetCategory">Kategori</label>
+                    <select id="budgetCategory" required>
+                        <!-- Categories will be populated here -->
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="budgetAmount">Jumlah Budget</label>
+                    <input type="number" id="budgetAmount" placeholder="0" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="budgetPeriod">Periode</label>
+                    <select id="budgetPeriod" required>
+                        <option value="monthly">Bulanan</option>
+                        <option value="weekly">Mingguan</option>
+                        <option value="yearly">Tahunan</option>
+                    </select>
+                </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-outline" onclick="budgetManager.closeModal()">Batal</button>
+                        <button type="submit" class="btn btn-primary">Simpan</button>
+                    </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/database.js"></script>
+    <script src="js/app_new.js"></script>
+    <script src="js/budget.js"></script>
+</body>
+</html>

@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DompetQu - Kelola Keuangan Anda</title>
+    <meta name="description" content="Aplikasi manajemen keuangan modern untuk Android dan desktop">
+    <meta name="theme-color" content="#2563eb">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="DompetQu">
+    <meta name="mobile-web-app-capable" content="yes">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="icons/icon-192x192.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192x192.png">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <i class="fas fa-wallet"></i>
+                <span>DompetQu</span>
+            </div>
+            <div class="nav-menu">
+                <a href="#dashboard" class="nav-link active" data-page="dashboard">
+                    <i class="fas fa-chart-line"></i>
+                    Dashboard
+                </a>
+                <a href="#transactions" class="nav-link" data-page="transactions">
+                    <i class="fas fa-exchange-alt"></i>
+                    Transaksi
+                </a>
+                <a href="#budget" class="nav-link" data-page="budget">
+                    <i class="fas fa-piggy-bank"></i>
+                    Budget
+                </a>
+                <a href="#reports" class="nav-link" data-page="reports">
+                    <i class="fas fa-chart-bar"></i>
+                    Laporan
+                </a>
+            </div>
+            <div class="nav-actions">
+                <button class="btn btn-primary" id="addTransactionBtn">
+                    <i class="fas fa-plus"></i>
+                    Tambah Transaksi
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Dashboard Page -->
+        <div id="dashboardPage" class="page active">
+            <div class="page-header">
+                <h1>Dashboard Keuangan</h1>
+                <p>Kelola keuangan Anda dengan mudah dan efisien</p>
+            </div>
+
+            <!-- Summary Cards -->
+            <div class="summary-grid">
+                <div class="summary-card income">
+                    <div class="card-icon">
+                        <i class="fas fa-arrow-up"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3>Total Pemasukan</h3>
+                        <div class="amount" id="totalIncome">Rp 0</div>
+                        <span class="period">Bulan ini</span>
+                    </div>
+                </div>
+
+                <div class="summary-card expense">
+                    <div class="card-icon">
+                        <i class="fas fa-arrow-down"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3>Total Pengeluaran</h3>
+                        <div class="amount" id="totalExpense">Rp 0</div>
+                        <span class="period">Bulan ini</span>
+                    </div>
+                </div>
+
+                <div class="summary-card balance">
+                    <div class="card-icon">
+                        <i class="fas fa-wallet"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3>Saldo</h3>
+                        <div class="amount" id="totalBalance">Rp 0</div>
+                        <span class="period">Saat ini</span>
+                    </div>
+                </div>
+
+                <div class="summary-card budget">
+                    <div class="card-icon">
+                        <i class="fas fa-piggy-bank"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3>Budget Tersisa</h3>
+                        <div class="amount" id="remainingBudget">Rp 0</div>
+                        <span class="period">Bulan ini</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts and Recent Activity -->
+            <div class="content-grid">
+                <div class="chart-section">
+                    <div class="section-header">
+                        <h2>Ringkasan Pengeluaran</h2>
+                        <select id="chartPeriod">
+                            <option value="week">7 Hari Terakhir</option>
+                            <option value="month" selected>Bulan Ini</option>
+                            <option value="year">Tahun Ini</option>
+                        </select>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="expenseChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="recent-section">
+                    <div class="section-header">
+                        <h2>Transaksi Terbaru</h2>
+                        <a href="#transactions" class="view-all" data-page="transactions">Lihat Semua</a>
+                    </div>
+                    <div class="recent-list" id="recentTransactions">
+                        <div class="no-data">
+                            <i class="fas fa-inbox"></i>
+                            <p>Belum ada transaksi</p>
+                            <button class="btn btn-outline" onclick="showAddTransactionModal()">
+                                Tambah Transaksi Pertama
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Transactions Page -->
+        <div id="transactionsPage" class="page">
+            <div class="page-header">
+                <h1>Manajemen Transaksi</h1>
+                <p>Kelola semua pemasukan dan pengeluaran Anda</p>
+            </div>
+
+            <div class="filters-section">
+                <div class="filter-group">
+                    <select id="transactionFilter">
+                        <option value="all">Semua Transaksi</option>
+                        <option value="income">Pemasukan</option>
+                        <option value="expense">Pengeluaran</option>
+                    </select>
+                    <input type="date" id="dateFilter" />
+                    <select id="categoryFilter">
+                        <option value="">Semua Kategori</option>
+                    </select>
+                </div>
+                <button class="btn btn-primary" onclick="showAddTransactionModal()">
+                    <i class="fas fa-plus"></i>
+                    Tambah Transaksi
+                </button>
+            </div>
+
+            <div class="transactions-list" id="transactionsList">
+                <!-- Transactions will be populated here -->
+            </div>
+        </div>
+
+        <!-- Budget Page -->
+        <div id="budgetPage" class="page">
+            <div class="page-header">
+                <h1>Perencanaan Budget</h1>
+                <p>Atur dan pantau budget bulanan Anda</p>
+            </div>
+
+            <div class="budget-grid">
+                <div class="budget-overview">
+                    <h2>Budget Bulan Ini</h2>
+                    <div class="budget-progress">
+                        <div class="progress-circle" id="budgetProgress">
+                            <span class="progress-text">0%</span>
+                        </div>
+                        <div class="progress-info">
+                            <p>Total Budget: <span id="totalBudget">Rp 0</span></p>
+                            <p>Digunakan: <span id="usedBudget">Rp 0</span></p>
+                            <p>Tersisa: <span id="remainingBudget2">Rp 0</span></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="budget-categories">
+                    <div class="section-header">
+                        <h2>Kategori Budget</h2>
+                        <button class="btn btn-outline" onclick="showAddBudgetModal()">
+                            <i class="fas fa-plus"></i>
+                            Tambah Budget
+                        </button>
+                    </div>
+                    <div id="budgetCategoriesList">
+                        <!-- Budget categories will be populated here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Reports Page -->
+        <div id="reportsPage" class="page">
+            <div class="page-header">
+                <h1>Laporan Keuangan</h1>
+                <p>Analisis mendalam tentang keuangan Anda</p>
+            </div>
+
+            <div class="reports-grid">
+                <div class="report-card">
+                    <div class="report-header">
+                        <h3>Laporan Bulanan</h3>
+                        <select id="monthlyReportPeriod">
+                            <option value="2024-01">Januari 2024</option>
+                            <option value="2024-02">Februari 2024</option>
+                            <option value="2024-03">Maret 2024</option>
+                        </select>
+                    </div>
+                    <div class="report-content">
+                        <canvas id="monthlyReportChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="report-card">
+                    <div class="report-header">
+                        <h3>Perbandingan Kategori</h3>
+                    </div>
+                    <div class="report-content">
+                        <canvas id="categoryComparisonChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modals -->
+    <div id="transactionModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Tambah Transaksi</h2>
+                <button class="close-btn" onclick="closeModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="transactionForm">
+                <input type="hidden" id="editTransactionId">
+                <div class="form-group">
+                    <label for="transactionType">Tipe Transaksi</label>
+                    <select id="transactionType" required>
+                        <option value="income">Pemasukan</option>
+                        <option value="expense">Pengeluaran</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="transactionAmount">Jumlah</label>
+                    <input type="number" id="transactionAmount" placeholder="0" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="transactionCategory">Kategori</label>
+                    <select id="transactionCategory" required>
+                        <!-- Categories will be populated here -->
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="transactionDate">Tanggal</label>
+                    <input type="date" id="transactionDate" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="transactionNote">Catatan</label>
+                    <textarea id="transactionNote" placeholder="Tambahkan catatan..."></textarea>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn btn-outline" onclick="closeModal()">Batal</button>
+                    <button type="submit" class="btn btn-primary">Simpan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Budget Modal -->
+    <div id="budgetModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="budgetModalTitle">Tambah Budget</h2>
+                <button class="close-btn" onclick="closeModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="budgetForm">
+                <div class="form-group">
+                    <label for="budgetCategory">Kategori</label>
+                    <select id="budgetCategory" required>
+                        <!-- Categories will be populated here -->
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="budgetAmount">Jumlah Budget</label>
+                    <input type="number" id="budgetAmount" placeholder="0" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="budgetPeriod">Periode</label>
+                    <select id="budgetPeriod" required>
+                        <option value="monthly">Bulanan</option>
+                        <option value="weekly">Mingguan</option>
+                        <option value="yearly">Tahunan</option>
+                    </select>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn btn-outline" onclick="closeModal()">Batal</button>
+                    <button type="submit" class="btn btn-primary">Simpan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/database.js"></script>
+    <script src="js/app_new.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/transactions.js"></script>
+    <script src="js/budget.js"></script>
+    <script src="js/charts.js"></script>
+    <script src="js/pwa.js"></script>
+</body>
+</html>
